@@ -27,7 +27,11 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // تفعيل R8 لتقليص حجم الكود والموارد والأيقونات غير المستخدمة
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // توقيع تلقائي للنسخة الخفيفة لتثبيتها مباشرة دون الحاجة لإعداد Keystore يدويًا
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
